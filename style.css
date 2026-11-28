@@ -1,13 +1,15 @@
 :root {
-  color-scheme: light;
-  --bg: #f8f9fc;
-  --ink: #2b3040;
-  --muted: #6e768a;
-  --subtle: #949cb0;
-  --accent: #687fc2;
-  --accent-soft: rgba(104, 127, 194, .11);
-  --card: rgba(255, 255, 255, .78);
-  --card-border: rgba(255, 255, 255, .94);
+  color-scheme: dark;
+  --bg: #06040a;
+  --ink: #f3effc;
+  --muted: #a197b8;
+  --subtle: #6b6182;
+  --accent: #b89cff;
+  --accent-soft: rgba(184, 156, 255, .13);
+  --card: rgba(18, 14, 29, .68);
+  --card-hover: rgba(25, 20, 40, .84);
+  --card-border: rgba(184, 156, 255, .11);
+  --card-border-hover: rgba(184, 156, 255, .32);
   --radius: 22px;
   --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
 }
@@ -34,9 +36,9 @@ body {
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(50% 44% at 16% 14%, rgba(214, 229, 252, .52), transparent 70%),
-    radial-gradient(46% 42% at 86% 18%, rgba(232, 222, 252, .45), transparent 70%),
-    linear-gradient(180deg, #fafbfe 0%, #f4f6fb 100%);
+    radial-gradient(50% 44% at 16% 14%, rgba(155, 108, 255, .20), transparent 68%),
+    radial-gradient(46% 42% at 86% 18%, rgba(104, 117, 245, .16), transparent 68%),
+    linear-gradient(180deg, #06040a 0%, #0c0815 100%);
 }
 
 a { color: inherit; text-decoration: none; }
@@ -76,6 +78,7 @@ main.wrap {
   background: var(--accent-soft);
   color: var(--accent);
   font-size: 12px;
+  border: 1px solid var(--card-border);
 }
 
 .hero {
@@ -109,17 +112,18 @@ main.wrap {
   padding: 26px 26px 24px;
   border-radius: var(--radius);
   background: var(--card);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   border: 1px solid var(--card-border);
-  box-shadow: 0 12px 30px -16px rgba(72, 92, 140, .14);
-  transition: transform .24s ease, background .2s ease, box-shadow .24s ease;
+  box-shadow: 0 18px 42px -18px rgba(0, 0, 0, .72);
+  transition: transform .24s ease, background .24s ease, border-color .24s ease, box-shadow .24s ease;
 }
 
 .card:hover {
   transform: translateY(-2px);
-  background: rgba(255, 255, 255, .94);
-  box-shadow: 0 18px 38px -18px rgba(72, 92, 140, .2);
+  background: var(--card-hover);
+  border-color: var(--card-border-hover);
+  box-shadow: 0 24px 52px -18px rgba(8, 3, 20, .88), 0 0 28px -12px rgba(155, 108, 255, .26);
 }
 
 .card-top {
@@ -133,7 +137,8 @@ main.wrap {
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #98b4f0, #c8b6f2);
+  background: linear-gradient(135deg, #a78bfa, #e0aaff);
+  box-shadow: 0 0 12px rgba(167, 139, 250, .55);
 }
 
 .tag {
