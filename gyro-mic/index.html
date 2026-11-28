@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>陀螺仪麦克风 · Tools</title>
+<meta name="description" content="通过读取设备陀螺仪细微抖动数据，实时分析并反向还原外部声音震动轮廓。">
+<meta name="theme-color" content="#06040a">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand back-link" href="../index.html">← Tools</a>
+    <span class="badge" id="statusBadge">待机中</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero tool-hero">
+    <h1>陀螺仪麦克风</h1>
+    <p class="lead">读取设备陀螺仪的三轴角速度微震，滤除姿态漂移后进行频谱分析与声波反推还原。</p>
+  </section>
+
+  <!-- 控制面板 -->
+  <section class="panel controls-panel" aria-label="采集控制">
+    <div class="control-row">
+      <div class="btn-group">
+        <button class="btn btn-primary" id="btnStart" type="button">启动陀螺仪监听</button>
+        <button class="btn" id="btnCalibrate" type="button" disabled>校准静默底噪</button>
+        <button class="btn btn-voice" id="btnVoiceCalib" type="button" disabled>语音校准</button>
+        <button class="btn" id="btnDemo" type="button">桌面模拟测试</button>
+      </div>
+      <div class="mode-switch" role="group" aria-label="传感器模式">
+        <button class="seg active" data-mode="gyro" type="button">纯陀螺仪</button>
+        <button class="seg" data-mode="fusion" type="button">陀螺仪+加速度</button>
+      </div>
+    </div>
+
+    <!-- 语音校准引导条 -->
+    <div class="calib-banner" id="voiceBanner" hidden>
+      <div class="calib-text">
+        <span class="calib-tag">语音校准中</span>
+        <strong id="voicePromptText">请平稳说出：“现在开始录制”</strong>
+      </div>
+      <div class="calib-bar"><div class="calib-fill" id="voiceProgress"></div></div>
+    </div>
+
+    <div class="slider-row">
+      <label class="slider-item" for="gainRange">
+        <div class="slider-head">
+          <span>信号放大倍数</span>
+          <strong id="gainVal">12×</strong>
+        </div>
+        <input id="gainRange" type="range" min="1" max="50" step="1" value="12">
+      </label>
+
+      <label class="slider-item" for="hpRange">
+        <div class="slider-head">
+          <span>高通去漂移强度</span>
+          <strong id="hpVal">0.92</strong>
+        </div>
+        <input id="hpRange" type="range" min="0.70" max="0.98" step="0.01" value="0.92">
+      </label>
+    </div>
+
+    <div class="demo-presets" id="demoPresets" hidden>
+      <span class="preset-label">模拟声源：</span>
+      <button class="chip active" data-preset="voice" type="button">近场低频人声</button>
+      <button class="chip" data-preset="bass" type="button">重低音鼓点</button>
+      <button class="chip" data-preset="knock" type="button">桌面敲击</button>
+      <button class="chip" data-preset="quiet" type="button">环境静默</button>
+    </div>
+
+    <p class="notice" id="sensorNotice">提示：手机端需通过 HTTPS 访问并授权「动作与方向」；先做「静默底噪」再点「语音校准」说一句“现在开始录制”，可自动优化三轴灵敏度与增益。</p>
+  </section>
+
+  <!-- 实时指标（固定高度与等宽数字防抖动） -->
+  <section class="stats-grid" aria-label="实时传感器读数">
+    <div class="stat-card">
+      <span class="stat-label">声震状态反推</span>
+      <strong class="stat-value accent-text" id="soundState">等待启动</strong>
+      <span class="stat-sub" id="soundDetail">未采集到信号</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">实时采样率 / 带宽</span>
+      <strong class="stat-value mono" id="sampleRate">0 Hz</strong>
+      <span class="stat-sub mono" id="nyquistInfo">上限 0.0 Hz</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">主震动频率</span>
+      <strong class="stat-value mono" id="peakFreq">-- Hz</strong>
+      <span class="stat-sub mono" id="energyDb">能量 -∞ dB</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">三轴微震 (°/s)</span>
+      <strong class="stat-value mono" id="axisRms">0.000</strong>
+      <span class="stat-sub mono-axes" id="axisDetail">α +0.00 β +0.00 γ +0.00</span>
+    </div>
+  </section>
+
+  <!-- 可视化画布 -->
+  <section class="viz-grid" aria-label="声波可视化">
+    <div class="panel viz-panel">
+      <div class="panel-head">
+        <h2>微震声波示波器</h2>
+        <span class="panel-meta">高通滤波后合成声压轮廓</span>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="waveCanvas"></canvas>
+      </div>
+    </div>
+
+    <div class="panel viz-panel">
+      <div class="panel-head">
+        <h2>实时频谱与声纹瀑布图</h2>
+        <span class="panel-meta">FFT 频率分布 + 时间声谱</span>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="specCanvas"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- 录制与反推播放 -->
+  <section class="panel record-panel" aria-label="音频反推与回放">
+    <div class="panel-head">
+      <h2>声音反推录制与听觉还原</h2>
+      <span class="panel-meta mono" id="recMeta">未录制</span>
+    </div>
+
+    <div class="control-row">
+      <div class="btn-group">
+        <button class="btn btn-record" id="btnRecord" type="button" disabled>开始录制片段</button>
+        <button class="btn" id="btnPlay" type="button" disabled>播放反推声音</button>
+        <button class="btn" id="btnExport" type="button" disabled>导出 WAV</button>
+      </div>
+    </div>
+
+    <div class="playback-options">
+      <div class="option-group">
+        <span class="option-label">听觉倍频</span>
+        <div class="mode-switch" role="group" aria-label="还原倍频">
+          <button class="seg" data-shift="1" type="button">1× 原速</button>
+          <button class="seg active" data-shift="4" type="button">4× 倍频</button>
+          <button class="seg" data-shift="8" type="button">8× 高频</button>
+        </div>
+      </div>
+
+      <div class="option-group">
+        <span class="option-label">环境降噪</span>
+        <div class="mode-switch" role="group" aria-label="环境降噪强度">
+          <button class="seg" data-denoise="off" type="button">关闭</button>
+          <button class="seg active" data-denoise="medium" type="button">标准降噪</button>
+          <button class="seg" data-denoise="strong" type="button">强效降噪</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="hint">播放与导出均会经过谱减噪声门与带通滤波处理：标准降噪可抹平底噪沙沙声，强效降噪会进一步压制静默段杂音并突出人声或敲击轮廓。</p>
+  </section>
+
+  <!-- 原理说明 -->
+  <section class="panel info-panel" aria-label="工作原理说明">
+    <h2>工作原理与物理限制</h2>
+    <div class="info-list">
+      <div class="info-item">
+        <h3>1. 声波如何驱动陀螺仪</h3>
+        <p>手机内的 MEMS 陀螺仪通过微米级震动质量块感应角速度，外部声波（尤其是低频人声、音箱低音与桌面传导震动）会引起芯片封装及悬臂梁的极微小共振。</p>
+      </div>
+      <div class="info-item">
+        <h3>2. 语音校准与降噪还原</h3>
+        <p>说出“现在开始录制”进行语音校准后，系统会学习当前摆放姿态下响应最灵敏的轴向权重与语音频段，并在回放时结合噪声门与带通滤波抑制环境底噪。</p>
+      </div>
+      <div class="info-item">
+        <h3>3. 浏览器采样率天花板</h3>
+        <p>出于隐私保护，现代手机浏览器会将网页端传感器采样率限制在 60 Hz 左右，无法像真麦克风一样清晰还原完整对话，但能真实捕捉节拍、重低音、敲击与近场强声波的震动特征。</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <span>© 2026 Ynklat</span>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
