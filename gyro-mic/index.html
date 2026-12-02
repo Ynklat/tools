@@ -2,49 +2,72 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>陀螺仪麦克风 · Tools</title>
 <meta name="description" content="通过读取设备陀螺仪细微抖动数据，实时分析并反向还原外部声音震动轮廓。">
-<meta name="theme-color" content="#06040a">
+<meta name="theme-color" content="#fbf9fe">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png">
+<script src="../assets/js/theme-init.js"></script>
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="bg" aria-hidden="true"></div>
 
-<header class="top">
+<header class="top" id="site-top">
   <div class="wrap top-inner">
-    <a class="brand back-link" href="../index.html">← Tools</a>
-    <span class="badge" id="statusBadge">待机中</span>
+    <a class="brand" href="../index.html" aria-label="返回 Tools">
+      <img src="../assets/avatar.jpg" alt="" aria-hidden="true">
+      <strong>Tools</strong>
+    </a>
+    <nav aria-label="页面操作">
+      <span class="badge" id="statusBadge" data-i18n="gyro.badge">待机中</span>
+      <div class="nav-dropdown nav-more">
+        <button type="button" class="nav-trigger nav-more-trigger" aria-expanded="false" aria-haspopup="true" aria-label="更多">
+          <svg class="nav-dots-svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><circle cx="4.5" cy="10" r="1.5"/><circle cx="10" cy="10" r="1.5"/><circle cx="15.5" cy="10" r="1.5"/></svg>
+        </button>
+        <div class="nav-menu nav-menu-pill" role="menu">
+          <a href="/" class="nav-orb nav-orb-home" id="hub-home" role="menuitem" aria-label="回到所有入口" title="回到所有入口">
+            <svg class="nav-orb-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.6 10 4.2l6.5 5.4"/><path d="M5.5 8.2v7.2a1 1 0 0 0 1 1h7a1 1 0 0 0 1-1V8.2"/></svg>
+          </a>
+          <button type="button" class="nav-orb" id="lang-toggle" role="menuitem" aria-label="Switch to English"><span class="nav-orb-lang">EN</span></button>
+          <button type="button" class="nav-orb" id="theme-toggle" role="menuitem" aria-label="切换深浅色模式" title="切换深浅色模式">
+            <svg class="nav-orb-svg is-sun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="3.4"/><path d="M10 2.6v1.8M10 15.6v1.8M2.6 10h1.8M15.6 10h1.8M4.8 4.8l1.3 1.3M13.9 13.9l1.3 1.3M15.2 4.8l-1.3 1.3M6.1 13.9l-1.3 1.3"/></svg>
+            <svg class="nav-orb-svg is-moon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.2 3.6a4.53 4.53 0 0 0 6.4 6.4 6.4 6.4 0 1 1-6.4-6.4Z"/></svg>
+          </button>
+        </div>
+      </div>
+    </nav>
   </div>
 </header>
 
 <main class="wrap">
   <section class="hero tool-hero">
-    <h1>陀螺仪麦克风</h1>
-    <p class="lead">读取设备陀螺仪的三轴角速度微震，滤除姿态漂移后进行频谱分析与声波反推还原。</p>
+    <h1 data-i18n="gyro.title">陀螺仪麦克风</h1>
+    <p class="lead" data-i18n="gyro.lead">读取设备陀螺仪的三轴角速度微震，滤除姿态漂移后进行频谱分析与声波反推还原。</p>
   </section>
 
   <!-- 控制面板 -->
   <section class="panel controls-panel" aria-label="采集控制">
     <div class="control-row">
       <div class="btn-group">
-        <button class="btn btn-primary" id="btnStart" type="button">启动陀螺仪监听</button>
-        <button class="btn" id="btnCalibrate" type="button" disabled>校准静默底噪</button>
-        <button class="btn btn-voice" id="btnVoiceCalib" type="button" disabled>语音校准</button>
-        <button class="btn" id="btnDemo" type="button">桌面模拟测试</button>
+        <button class="btn btn-primary" id="btnStart" type="button" data-i18n="gyro.btnStart">启动陀螺仪监听</button>
+        <button class="btn" id="btnCalibrate" type="button" disabled data-i18n="gyro.btnCalib">校准静默底噪</button>
+        <button class="btn btn-voice" id="btnVoiceCalib" type="button" disabled data-i18n="gyro.btnVoice">语音校准</button>
+        <button class="btn" id="btnDemo" type="button" data-i18n="gyro.btnDemo">桌面模拟测试</button>
       </div>
       <div class="mode-switch" role="group" aria-label="传感器模式">
-        <button class="seg active" data-mode="gyro" type="button">纯陀螺仪</button>
-        <button class="seg" data-mode="fusion" type="button">陀螺仪+加速度</button>
+        <button class="seg active" data-mode="gyro" type="button" data-i18n="gyro.modeGyro">纯陀螺仪</button>
+        <button class="seg" data-mode="fusion" type="button" data-i18n="gyro.modeFusion">陀螺仪+加速度</button>
       </div>
     </div>
 
     <!-- 语音校准引导条 -->
     <div class="calib-banner" id="voiceBanner" hidden>
       <div class="calib-text">
-        <span class="calib-tag">语音校准中</span>
-        <strong id="voicePromptText">请平稳说出：“现在开始录制”</strong>
+        <span class="calib-tag" data-i18n="gyro.voiceTag">语音校准中</span>
+        <strong id="voicePromptText" data-i18n="gyro.voicePrompt">请平稳说出：“现在开始录制”</strong>
       </div>
       <div class="calib-bar"><div class="calib-fill" id="voiceProgress"></div></div>
     </div>
@@ -52,7 +75,7 @@
     <div class="slider-row">
       <label class="slider-item" for="gainRange">
         <div class="slider-head">
-          <span>信号放大倍数</span>
+          <span data-i18n="gyro.gainLabel">信号放大倍数</span>
           <strong id="gainVal">12×</strong>
         </div>
         <input id="gainRange" type="range" min="1" max="50" step="1" value="12">
@@ -60,7 +83,7 @@
 
       <label class="slider-item" for="hpRange">
         <div class="slider-head">
-          <span>高通去漂移强度</span>
+          <span data-i18n="gyro.hpLabel">高通去漂移强度</span>
           <strong id="hpVal">0.92</strong>
         </div>
         <input id="hpRange" type="range" min="0.70" max="0.98" step="0.01" value="0.92">
@@ -68,35 +91,35 @@
     </div>
 
     <div class="demo-presets" id="demoPresets" hidden>
-      <span class="preset-label">模拟声源：</span>
-      <button class="chip active" data-preset="voice" type="button">近场低频人声</button>
-      <button class="chip" data-preset="bass" type="button">重低音鼓点</button>
-      <button class="chip" data-preset="knock" type="button">桌面敲击</button>
-      <button class="chip" data-preset="quiet" type="button">环境静默</button>
+      <span class="preset-label" data-i18n="gyro.presetLabel">模拟声源：</span>
+      <button class="chip active" data-preset="voice" type="button" data-i18n="gyro.presetVoice">近场低频人声</button>
+      <button class="chip" data-preset="bass" type="button" data-i18n="gyro.presetBass">重低音鼓点</button>
+      <button class="chip" data-preset="knock" type="button" data-i18n="gyro.presetKnock">桌面敲击</button>
+      <button class="chip" data-preset="quiet" type="button" data-i18n="gyro.presetQuiet">环境静默</button>
     </div>
 
-    <p class="notice" id="sensorNotice">提示：手机端需通过 HTTPS 访问并授权「动作与方向」；先做「静默底噪」再点「语音校准」说一句“现在开始录制”，可自动优化三轴灵敏度与增益。</p>
+    <p class="notice" id="sensorNotice" data-i18n="gyro.notice">提示：手机端需通过 HTTPS 访问并授权「动作与方向」；先做「静默底噪」再点「语音校准」说一句“现在开始录制”，可自动优化三轴灵敏度与增益。</p>
   </section>
 
   <!-- 实时指标（固定高度与等宽数字防抖动） -->
   <section class="stats-grid" aria-label="实时传感器读数">
     <div class="stat-card">
-      <span class="stat-label">声震状态反推</span>
-      <strong class="stat-value accent-text" id="soundState">等待启动</strong>
-      <span class="stat-sub" id="soundDetail">未采集到信号</span>
+      <span class="stat-label" data-i18n="gyro.stat1Label">声震状态反推</span>
+      <strong class="stat-value accent-text" id="soundState" data-i18n="gyro.stat1Val">等待启动</strong>
+      <span class="stat-sub" id="soundDetail" data-i18n="gyro.stat1Sub">未采集到信号</span>
     </div>
     <div class="stat-card">
-      <span class="stat-label">实时采样率 / 带宽</span>
+      <span class="stat-label" data-i18n="gyro.stat2Label">实时采样率 / 带宽</span>
       <strong class="stat-value mono" id="sampleRate">0 Hz</strong>
-      <span class="stat-sub mono" id="nyquistInfo">上限 0.0 Hz</span>
+      <span class="stat-sub mono" id="nyquistInfo" data-i18n="gyro.stat2Sub">上限 0.0 Hz</span>
     </div>
     <div class="stat-card">
-      <span class="stat-label">主震动频率</span>
+      <span class="stat-label" data-i18n="gyro.stat3Label">主震动频率</span>
       <strong class="stat-value mono" id="peakFreq">-- Hz</strong>
-      <span class="stat-sub mono" id="energyDb">能量 -∞ dB</span>
+      <span class="stat-sub mono" id="energyDb" data-i18n="gyro.stat3Sub">能量 -∞ dB</span>
     </div>
     <div class="stat-card">
-      <span class="stat-label">三轴微震 (°/s)</span>
+      <span class="stat-label" data-i18n="gyro.stat4Label">三轴微震 (°/s)</span>
       <strong class="stat-value mono" id="axisRms">0.000</strong>
       <span class="stat-sub mono-axes" id="axisDetail">α +0.00 β +0.00 γ +0.00</span>
     </div>
@@ -106,8 +129,8 @@
   <section class="viz-grid" aria-label="声波可视化">
     <div class="panel viz-panel">
       <div class="panel-head">
-        <h2>微震声波示波器</h2>
-        <span class="panel-meta">高通滤波后合成声压轮廓</span>
+        <h2 data-i18n="gyro.viz1Title">微震声波示波器</h2>
+        <span class="panel-meta" data-i18n="gyro.viz1Meta">高通滤波后合成声压轮廓</span>
       </div>
       <div class="canvas-wrap">
         <canvas id="waveCanvas"></canvas>
@@ -116,8 +139,8 @@
 
     <div class="panel viz-panel">
       <div class="panel-head">
-        <h2>实时频谱与声纹瀑布图</h2>
-        <span class="panel-meta">FFT 频率分布 + 时间声谱</span>
+        <h2 data-i18n="gyro.viz2Title">实时频谱与声纹瀑布图</h2>
+        <span class="panel-meta" data-i18n="gyro.viz2Meta">FFT 频率分布 + 时间声谱</span>
       </div>
       <div class="canvas-wrap">
         <canvas id="specCanvas"></canvas>
@@ -128,56 +151,56 @@
   <!-- 录制与反推播放 -->
   <section class="panel record-panel" aria-label="音频反推与回放">
     <div class="panel-head">
-      <h2>声音反推录制与听觉还原</h2>
-      <span class="panel-meta mono" id="recMeta">未录制</span>
+      <h2 data-i18n="gyro.recTitle">声音反推录制与听觉还原</h2>
+      <span class="panel-meta mono" id="recMeta" data-i18n="gyro.recMeta">未录制</span>
     </div>
 
     <div class="control-row">
       <div class="btn-group">
-        <button class="btn btn-record" id="btnRecord" type="button" disabled>开始录制片段</button>
-        <button class="btn" id="btnPlay" type="button" disabled>播放反推声音</button>
-        <button class="btn" id="btnExport" type="button" disabled>导出 WAV</button>
+        <button class="btn btn-record" id="btnRecord" type="button" disabled data-i18n="gyro.btnRecord">开始录制片段</button>
+        <button class="btn" id="btnPlay" type="button" disabled data-i18n="gyro.btnPlay">播放反推声音</button>
+        <button class="btn" id="btnExport" type="button" disabled data-i18n="gyro.btnExport">导出 WAV</button>
       </div>
     </div>
 
     <div class="playback-options">
       <div class="option-group">
-        <span class="option-label">听觉倍频</span>
+        <span class="option-label" data-i18n="gyro.shiftLabel">听觉倍频</span>
         <div class="mode-switch" role="group" aria-label="还原倍频">
-          <button class="seg" data-shift="1" type="button">1× 原速</button>
-          <button class="seg active" data-shift="4" type="button">4× 倍频</button>
-          <button class="seg" data-shift="8" type="button">8× 高频</button>
+          <button class="seg" data-shift="1" type="button" data-i18n="gyro.shift1">1× 原速</button>
+          <button class="seg active" data-shift="4" type="button" data-i18n="gyro.shift4">4× 倍频</button>
+          <button class="seg" data-shift="8" type="button" data-i18n="gyro.shift8">8× 高频</button>
         </div>
       </div>
 
       <div class="option-group">
-        <span class="option-label">环境降噪</span>
+        <span class="option-label" data-i18n="gyro.denoiseLabel">环境降噪</span>
         <div class="mode-switch" role="group" aria-label="环境降噪强度">
-          <button class="seg" data-denoise="off" type="button">关闭</button>
-          <button class="seg active" data-denoise="medium" type="button">标准降噪</button>
-          <button class="seg" data-denoise="strong" type="button">强效降噪</button>
+          <button class="seg" data-denoise="off" type="button" data-i18n="gyro.denoiseOff">关闭</button>
+          <button class="seg active" data-denoise="medium" type="button" data-i18n="gyro.denoiseMed">标准降噪</button>
+          <button class="seg" data-denoise="strong" type="button" data-i18n="gyro.denoiseStrong">强效降噪</button>
         </div>
       </div>
     </div>
 
-    <p class="hint">播放与导出均会经过谱减噪声门与带通滤波处理：标准降噪可抹平底噪沙沙声，强效降噪会进一步压制静默段杂音并突出人声或敲击轮廓。</p>
+    <p class="hint" data-i18n="gyro.recHint">播放与导出均会经过谱减噪声门与带通滤波处理：标准降噪可抹平底噪沙沙声，强效降噪会进一步压制静默段杂音并突出人声或敲击轮廓。</p>
   </section>
 
   <!-- 原理说明 -->
   <section class="panel info-panel" aria-label="工作原理说明">
-    <h2>工作原理与物理限制</h2>
+    <h2 data-i18n="gyro.infoTitle">工作原理与物理限制</h2>
     <div class="info-list">
       <div class="info-item">
-        <h3>1. 声波如何驱动陀螺仪</h3>
-        <p>手机内的 MEMS 陀螺仪通过微米级震动质量块感应角速度，外部声波（尤其是低频人声、音箱低音与桌面传导震动）会引起芯片封装及悬臂梁的极微小共振。</p>
+        <h3 data-i18n="gyro.info1Title">1. 声波如何驱动陀螺仪</h3>
+        <p data-i18n="gyro.info1Body">手机内的 MEMS 陀螺仪通过微米级震动质量块感应角速度，外部声波（尤其是低频人声、音箱低音与桌面传导震动）会引起芯片封装及悬臂梁的极微小共振。</p>
       </div>
       <div class="info-item">
-        <h3>2. 语音校准与降噪还原</h3>
-        <p>说出“现在开始录制”进行语音校准后，系统会学习当前摆放姿态下响应最灵敏的轴向权重与语音频段，并在回放时结合噪声门与带通滤波抑制环境底噪。</p>
+        <h3 data-i18n="gyro.info2Title">2. 语音校准与降噪还原</h3>
+        <p data-i18n="gyro.info2Body">说出“现在开始录制”进行语音校准后，系统会学习当前摆放姿态下响应最灵敏的轴向权重与语音频段，并在回放时结合噪声门与带通滤波抑制环境底噪。</p>
       </div>
       <div class="info-item">
-        <h3>3. 浏览器采样率天花板</h3>
-        <p>出于隐私保护，现代手机浏览器会将网页端传感器采样率限制在 60 Hz 左右，无法像真麦克风一样清晰还原完整对话，但能真实捕捉节拍、重低音、敲击与近场强声波的震动特征。</p>
+        <h3 data-i18n="gyro.info3Title">3. 浏览器采样率天花板</h3>
+        <p data-i18n="gyro.info3Body">出于隐私保护，现代手机浏览器会将网页端传感器采样率限制在 60 Hz 左右，无法像真麦克风一样清晰还原完整对话，但能真实捕捉节拍、重低音、敲击与近场强声波的震动特征。</p>
       </div>
     </div>
   </section>
@@ -189,6 +212,7 @@
   </div>
 </footer>
 
-<script src="app.js"></script>
+<script src="../assets/js/nav.js" defer></script>
+<script src="app.js" defer></script>
 </body>
 </html>

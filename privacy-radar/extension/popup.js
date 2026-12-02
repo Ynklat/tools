@@ -110,14 +110,35 @@ async function fetchPermissions() {
       .sort((a, b) => (PERM_ORDER[a.state] ?? 9) - (PERM_ORDER[b.state] ?? 9));
 
     permList.innerHTML = sortedPerms
-      .map(
-        (p) => `
-        <div class="perm-row">
-          <span>${escapeHtml(p.label)}</span>
-          <span class="state-tag state-${p.state}">${PERM_LABEL[p.state] || p.state}</span>
-        </div>
-      `
-      )
+      .map((p) => {
+        if (p.hasDetail) {
+          return `
+            <div class="perm-card">
+              <button class="perm-btn" type="button" data-kind="perm" data-key="${escapeHtml(p.name)}" aria-expanded="false">
+                <span class="perm-left">
+                  <span class="perm-arrow" aria-hidden="true">▸</span>
+                  <span class="perm-label">${escapeHtml(p.label)}</span>
+                </span>
+                <span class="state-tag state-${p.state}">${PERM_LABEL[p.state] || p.state}</span>
+              </button>
+              <div class="perm-detail-wrap" aria-hidden="true">
+                <div class="perm-detail-inner">
+                  <div class="perm-detail"></div>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+        return `
+          <div class="perm-row">
+            <span class="perm-left">
+              <span class="perm-dot" aria-hidden="true">•</span>
+              <span class="perm-label">${escapeHtml(p.label)}</span>
+            </span>
+            <span class="state-tag state-${p.state}">${PERM_LABEL[p.state] || p.state}</span>
+          </div>
+        `;
+      })
       .join('');
 
     const sortedCaps = (res.capabilities || [])
@@ -125,17 +146,69 @@ async function fetchPermissions() {
       .sort((a, b) => Number(Boolean(b.supported)) - Number(Boolean(a.supported)));
 
     capList.innerHTML = sortedCaps
-      .map(
-        (c) => `
-        <div class="perm-row">
-          <span>${escapeHtml(c.label)}</span>
-          <span class="state-tag ${c.supported ? 'state-granted' : 'state-unsupported'}">${
+      .map((c) => {
+        if (c.hasDetail) {
+          return `
+            <div class="perm-card">
+              <button class="perm-btn" type="button" data-kind="cap" data-key="${escapeHtml(c.key)}" aria-expanded="false">
+                <span class="perm-left">
+                  <span class="perm-arrow" aria-hidden="true">▸</span>
+                  <span class="perm-label">${escapeHtml(c.label)}</span>
+                </span>
+                <span class="state-tag state-granted">支持</span>
+              </button>
+              <div class="perm-detail-wrap" aria-hidden="true">
+                <div class="perm-detail-inner">
+                  <div class="perm-detail"></div>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+        return `
+          <div class="perm-row">
+            <span class="perm-left">
+              <span class="perm-dot" aria-hidden="true">•</span>
+              <span class="perm-label">${escapeHtml(c.label)}</span>
+            </span>
+            <span class="state-tag ${c.supported ? 'state-granted' : 'state-unsupported'}">${
           c.supported ? '支持' : '不支持'
         }</span>
-        </div>
-      `
-      )
+          </div>
+        `;
+      })
       .join('');
+
+    [permList, capList].forEach((container) => {
+      container.querySelectorAll('.perm-btn').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const card = btn.closest('.perm-card');
+          const wrapEl = card.querySelector('.perm-detail-wrap');
+          const detailEl = card.querySelector('.perm-detail');
+          const isOpen = card.classList.contains('open');
+          if (isOpen) {
+            card.classList.remove('open');
+            btn.setAttribute('aria-expanded', 'false');
+            if (wrapEl) wrapEl.setAttribute('aria-hidden', 'true');
+            return;
+          }
+          card.classList.add('open');
+          btn.setAttribute('aria-expanded', 'true');
+          if (wrapEl) wrapEl.setAttribute('aria-hidden', 'false');
+          detailEl.textContent = '正在读取内容…';
+          try {
+            const msg =
+              btn.dataset.kind === 'perm'
+                ? { type: 'READ_PERMISSION_DETAIL', name: btn.dataset.key }
+                : { type: 'READ_CAPABILITY_DETAIL', key: btn.dataset.key };
+            const resp = await chrome.tabs.sendMessage(activeTab.id, msg);
+            detailEl.textContent = (resp && resp.detail) || '未读取到内容';
+          } catch (_) {
+            detailEl.textContent = '读取失败，请刷新页面后重试';
+          }
+        });
+      });
+    });
   } catch (_) {
     permList.innerHTML = `<div class="empty-tip">未能连接到页面脚本，请刷新当前网页后再试。</div>`;
     capList.innerHTML = '';

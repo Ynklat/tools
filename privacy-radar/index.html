@@ -2,50 +2,73 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>网页隐私雷达 · Tools</title>
 <meta name="description" content="检测当前浏览器权限与能力、网页默认能读取的设备指纹，以及配套的任意网页实时读取监控扩展。">
-<meta name="theme-color" content="#06040a">
+<meta name="theme-color" content="#fbf9fe">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png">
+<script src="../assets/js/theme-init.js"></script>
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="bg" aria-hidden="true"></div>
 
-<header class="top">
+<header class="top" id="site-top">
   <div class="wrap top-inner">
-    <a class="brand back-link" href="../index.html">← Tools</a>
-    <span class="badge" id="scanBadge">检测中…</span>
+    <a class="brand" href="../index.html" aria-label="返回 Tools">
+      <img src="../assets/avatar.jpg" alt="" aria-hidden="true">
+      <strong>Tools</strong>
+    </a>
+    <nav aria-label="页面操作">
+      <span class="badge" id="scanBadge" data-i18n-morph>检测中…</span>
+      <div class="nav-dropdown nav-more">
+        <button type="button" class="nav-trigger nav-more-trigger" aria-expanded="false" aria-haspopup="true" aria-label="更多">
+          <svg class="nav-dots-svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><circle cx="4.5" cy="10" r="1.5"/><circle cx="10" cy="10" r="1.5"/><circle cx="15.5" cy="10" r="1.5"/></svg>
+        </button>
+        <div class="nav-menu nav-menu-pill" role="menu">
+          <a href="/" class="nav-orb nav-orb-home" id="hub-home" role="menuitem" aria-label="回到所有入口" title="回到所有入口">
+            <svg class="nav-orb-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.6 10 4.2l6.5 5.4"/><path d="M5.5 8.2v7.2a1 1 0 0 0 1 1h7a1 1 0 0 0 1-1V8.2"/></svg>
+          </a>
+          <button type="button" class="nav-orb" id="lang-toggle" role="menuitem" aria-label="Switch to English"><span class="nav-orb-lang">EN</span></button>
+          <button type="button" class="nav-orb" id="theme-toggle" role="menuitem" aria-label="切换深浅色模式" title="切换深浅色模式">
+            <svg class="nav-orb-svg is-sun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="3.4"/><path d="M10 2.6v1.8M10 15.6v1.8M2.6 10h1.8M15.6 10h1.8M4.8 4.8l1.3 1.3M13.9 13.9l1.3 1.3M15.2 4.8l-1.3 1.3M6.1 13.9l-1.3 1.3"/></svg>
+            <svg class="nav-orb-svg is-moon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.2 3.6a4.53 4.53 0 0 0 6.4 6.4 6.4 6.4 0 1 1-6.4-6.4Z"/></svg>
+          </button>
+        </div>
+      </div>
+    </nav>
   </div>
 </header>
 
 <main class="wrap">
   <section class="hero tool-hero">
-    <h1>网页隐私雷达</h1>
-    <p class="lead">检测当前浏览器拥有哪些权限与硬件能力、网页默认能直接读到什么信息，并提供配套扩展用于监控任意打开的网页。</p>
+    <h1 data-i18n="radar.title">网页隐私雷达</h1>
+    <p class="lead" data-i18n="radar.lead">检测当前浏览器拥有哪些权限与硬件能力、网页默认能直接读到什么信息，并提供配套扩展用于监控任意打开的网页。</p>
   </section>
 
   <!-- 概览指标 -->
   <section class="stats-grid" aria-label="检测概览">
     <div class="stat-card">
-      <span class="stat-label">已允许权限</span>
+      <span class="stat-label" data-i18n="radar.stat1Label">已允许权限</span>
       <strong class="stat-value ok-text" id="statGranted">0</strong>
-      <span class="stat-sub">无需弹窗即可读取</span>
+      <span class="stat-sub" data-i18n="radar.stat1Sub">无需弹窗即可读取</span>
     </div>
     <div class="stat-card">
-      <span class="stat-label">询问中权限</span>
+      <span class="stat-label" data-i18n="radar.stat2Label">询问中权限</span>
       <strong class="stat-value warn-text" id="statPrompt">0</strong>
-      <span class="stat-sub">调用时会弹窗确认</span>
+      <span class="stat-sub" data-i18n="radar.stat2Sub">调用时会弹窗确认</span>
     </div>
     <div class="stat-card">
-      <span class="stat-label">已拒绝权限</span>
+      <span class="stat-label" data-i18n="radar.stat3Label">已拒绝权限</span>
       <strong class="stat-value err-text" id="statDenied">0</strong>
-      <span class="stat-sub">网页读取会被拦截</span>
+      <span class="stat-sub" data-i18n="radar.stat3Sub">网页读取会被拦截</span>
     </div>
     <div class="stat-card">
-      <span class="stat-label">默认暴露指纹</span>
+      <span class="stat-label" data-i18n="radar.stat4Label">默认暴露指纹</span>
       <strong class="stat-value accent-text" id="statExposed">0</strong>
-      <span class="stat-sub">免授权直接可读项</span>
+      <span class="stat-sub" data-i18n="radar.stat4Sub">免授权直接可读项</span>
     </div>
   </section>
 
@@ -53,19 +76,19 @@
   <section class="panel" aria-label="浏览器权限状态">
     <div class="panel-head">
       <div>
-        <h2>浏览器权限与能力全景</h2>
-        <p class="panel-sub">实时查询当前浏览器对各类敏感权限的授权状态与硬件 API 支持情况</p>
+        <h2 data-i18n="radar.p1Title">浏览器权限与能力全景</h2>
+        <p class="panel-sub" data-i18n="radar.p1Sub">实时查询当前浏览器对各类敏感权限的授权状态与硬件 API 支持情况</p>
       </div>
-      <button class="btn" id="btnRefreshPerms" type="button">重新检测</button>
+      <button class="btn" id="btnRefreshPerms" type="button" data-i18n="radar.btnRefresh">重新检测</button>
     </div>
 
     <div class="two-col">
       <div>
-        <h3 class="col-title">敏感权限状态 (Permissions API)</h3>
+        <h3 class="col-title" data-i18n="radar.col1Title">敏感权限状态 (Permissions API)</h3>
         <div class="kv-list" id="permList"></div>
       </div>
       <div>
-        <h3 class="col-title">浏览器能力与安全上下文</h3>
+        <h3 class="col-title" data-i18n="radar.col2Title">浏览器能力与安全上下文</h3>
         <div class="kv-list" id="capList"></div>
       </div>
     </div>
@@ -75,10 +98,10 @@
   <section class="panel" aria-label="免授权默认读取信息">
     <div class="panel-head">
       <div>
-        <h2>网页免授权即可直接读取的信息</h2>
-        <p class="panel-sub">只要打开网页，JS 无需弹窗即可直接尝试读取以下信息（下方展示本页实际读到的结果）</p>
+        <h2 data-i18n="radar.p2Title">网页免授权即可直接读取的信息</h2>
+        <p class="panel-sub" data-i18n="radar.p2Sub">只要打开网页，JS 无需弹窗即可直接尝试读取以下信息（下方展示本页实际读到的结果）</p>
       </div>
-      <button class="btn" id="btnExportReport" type="button">导出体检 JSON</button>
+      <button class="btn" id="btnExportReport" type="button" data-i18n="radar.btnExport">导出体检 JSON</button>
     </div>
     <div class="kv-list" id="fingerprintList"></div>
   </section>
@@ -87,23 +110,23 @@
   <section class="panel" aria-label="主动读取测试沙盒">
     <div class="panel-head">
       <div>
-        <h2>权限读取测试沙盒</h2>
-        <p class="panel-sub">模拟网页主动读取敏感数据，验证当前浏览器会不会放行，以及是否能真实读到内容（装好扩展后可同步在扩展弹窗中观察拦截记录）</p>
+        <h2 data-i18n="radar.p3Title">权限读取测试沙盒</h2>
+        <p class="panel-sub" data-i18n="radar.p3Sub">模拟网页主动读取敏感数据，验证当前浏览器会不会放行，以及是否能真实读到内容（装好扩展后可同步在扩展弹窗中观察拦截记录）</p>
       </div>
-      <button class="btn" id="btnClearSandbox" type="button">清空记录</button>
+      <button class="btn" id="btnClearSandbox" type="button" data-i18n="radar.btnClear">清空记录</button>
     </div>
 
     <div class="btn-group">
-      <button class="btn btn-primary" data-test="geo" type="button">试读地理位置</button>
-      <button class="btn" data-test="clipboard" type="button">试读剪贴板</button>
-      <button class="btn" data-test="mic" type="button">试读麦克风</button>
-      <button class="btn" data-test="battery" type="button">试读电池状态</button>
-      <button class="btn" data-test="storage" type="button">试读 localStorage</button>
-      <button class="btn" data-test="cookie" type="button">试读 Cookie</button>
+      <button class="btn btn-primary" data-test="geo" type="button" data-i18n="radar.testGeo">试读地理位置</button>
+      <button class="btn" data-test="clipboard" type="button" data-i18n="radar.testClip">试读剪贴板</button>
+      <button class="btn" data-test="mic" type="button" data-i18n="radar.testMic">试读麦克风</button>
+      <button class="btn" data-test="battery" type="button" data-i18n="radar.testBattery">试读电池状态</button>
+      <button class="btn" data-test="storage" type="button" data-i18n="radar.testStorage">试读 localStorage</button>
+      <button class="btn" data-test="cookie" type="button" data-i18n="radar.testCookie">试读 Cookie</button>
     </div>
 
     <div class="sandbox-log" id="sandboxLog">
-      <div class="empty-tip">点击上方任意按钮，立即测试网页能否成功读取对应信息。</div>
+      <div class="empty-tip" data-i18n="radar.emptyTip">点击上方任意按钮，立即测试网页能否成功读取对应信息。</div>
     </div>
   </section>
 
@@ -111,8 +134,8 @@
   <section class="panel" aria-label="配套浏览器扩展">
     <div class="panel-head">
       <div>
-        <h2>如何监控任意打开的第三方网页？</h2>
-        <p class="panel-sub">由于浏览器同源策略限制，普通网页无法窥探其他标签页的行为；仓库内已为你附带完整的 Chrome / Edge 扩展源码。</p>
+        <h2 data-i18n="radar.p4Title">如何监控任意打开的第三方网页？</h2>
+        <p class="panel-sub" data-i18n="radar.p4Sub">由于浏览器同源策略限制，普通网页无法窥探其他标签页的行为；仓库内已为你附带完整的 Chrome / Edge 扩展源码。</p>
       </div>
     </div>
 
@@ -120,22 +143,22 @@
       <div class="step-item">
         <span class="step-num">1</span>
         <div>
-          <strong>打开浏览器扩展管理页</strong>
-          <p>在 Chrome 或 Edge 地址栏输入 <code>chrome://extensions</code>（Edge 为 <code>edge://extensions</code>），打开右上角的「开发者模式」。</p>
+          <strong data-i18n="radar.step1Title">打开浏览器扩展管理页</strong>
+          <p data-i18n-html="radar.step1Body">在 Chrome 或 Edge 地址栏输入 <code>chrome://extensions</code>（Edge 为 <code>edge://extensions</code>），打开右上角的「开发者模式」。</p>
         </div>
       </div>
       <div class="step-item">
         <span class="step-num">2</span>
         <div>
-          <strong>加载已解压的扩展程序</strong>
-          <p>点击「加载已解压的扩展程序」，选择本项目下的 <code>privacy-radar/extension</code> 文件夹即可完成安装。</p>
+          <strong data-i18n="radar.step2Title">加载已解压的扩展程序</strong>
+          <p data-i18n-html="radar.step2Body">点击「加载已解压的扩展程序」，选择本项目下的 <code>privacy-radar/extension</code> 文件夹即可完成安装。</p>
         </div>
       </div>
       <div class="step-item">
         <span class="step-num">3</span>
         <div>
-          <strong>打开任意网页查看实时记录</strong>
-          <p>扩展会在网页加载前注入监听脚本，点击浏览器右上角扩展图标即可看到：该网页读取了什么 API、<strong>是否真实读到了信息</strong>（已读取到 / 被拒绝 / 为空），以及该站点的全部权限状态。</p>
+          <strong data-i18n="radar.step3Title">打开任意网页查看实时记录</strong>
+          <p data-i18n-html="radar.step3Body">扩展会在网页加载前注入监听脚本，点击浏览器右上角扩展图标即可看到：该网页读取了什么 API、<strong>是否真实读到了信息</strong>（已读取到 / 被拒绝 / 为空），以及该站点的全部权限状态。</p>
         </div>
       </div>
     </div>
@@ -148,6 +171,7 @@
   </div>
 </footer>
 
-<script src="app.js"></script>
+<script src="../assets/js/nav.js" defer></script>
+<script src="app.js" defer></script>
 </body>
 </html>
