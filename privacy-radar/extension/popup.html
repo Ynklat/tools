@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>网页隐私雷达</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="head">
+    <div class="title-row">
+      <div class="brand">
+        <span class="dot"></span>
+        <span>网页隐私雷达</span>
+      </div>
+      <div class="head-actions">
+        <button id="btnPause" class="icon-btn" type="button" title="暂停/恢复监听">监听中</button>
+        <button id="btnClear" class="icon-btn" type="button" title="清空当前页记录">清空</button>
+      </div>
+    </div>
+    <div class="site-bar" id="siteUrl">正在读取当前标签页…</div>
+  </header>
+
+  <section class="stats">
+    <div class="stat">
+      <span class="stat-num success" id="cntSuccess">0</span>
+      <span class="stat-label">已读取到</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num denied" id="cntDenied">0</span>
+      <span class="stat-label">被拒绝/失败</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num empty" id="cntEmpty">0</span>
+      <span class="stat-label">未读到/为空</span>
+    </div>
+  </section>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="logs" type="button">读取记录</button>
+    <button class="tab" data-tab="perms" type="button">浏览器权限</button>
+    <button class="tab" data-tab="export" type="button">工具与导出</button>
+  </nav>
+
+  <main class="body">
+    <!-- Tab 1: 读取记录 -->
+    <section id="panel-logs" class="panel active">
+      <div class="filter-row">
+        <button class="chip active" data-filter="all" type="button">全部</button>
+        <button class="chip" data-filter="success" type="button">已读取到</button>
+        <button class="chip" data-filter="denied" type="button">被拒绝</button>
+        <button class="chip" data-filter="empty" type="button">未读到</button>
+      </div>
+      <div id="logList" class="list"></div>
+    </section>
+
+    <!-- Tab 2: 浏览器权限 -->
+    <section id="panel-perms" class="panel">
+      <div class="subhead">
+        <span>当前站点权限状态</span>
+        <button id="btnRefreshPerms" class="mini-btn" type="button">刷新</button>
+      </div>
+      <div id="permList" class="perm-grid"></div>
+
+      <div class="subhead" style="margin-top:14px;">
+        <span>浏览器支持的能力</span>
+      </div>
+      <div id="capList" class="cap-grid"></div>
+    </section>
+
+    <!-- Tab 3: 工具与导出 -->
+    <section id="panel-export" class="panel">
+      <div class="info-box">
+        <p>本扩展会在网页加载前注入监听脚本，实时捕获网页对定位、摄像头、麦克风、剪贴板、Cookie、本地存储及设备指纹 API 的调用，并判断它<strong>到底有没有读到数据</strong>。</p>
+      </div>
+      <div class="action-stack">
+        <button id="btnExportJson" class="primary-btn" type="button">导出当前页检测报告 (JSON)</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>
